@@ -32,7 +32,7 @@ function initCharacters(){
  }
  const easeOut=p=>1-(1-p)**3;
  function motion(progress){const p=Math.min(1,Math.max(0,progress)),e=easeOut(p),travel=-650*(1-e),hop=p<1?-Math.abs(Math.sin(p*Math.PI*3))*13*(1-p):0;return{x:travel,y:hop,angle:(1-p)*-.055,alpha:Math.min(1,p*8)};}
- function draw(p){if(!ready)return;const a=art[selected],m=reduce.matches?motion(1):motion(p);ctx.clearRect(0,0,W,H);ctx.drawImage(a.base,0,0);
+ function draw(p){if(!ready)return;if(window.DogRacePortrait.active){window.DogRacePortrait.drawCharacters(canvas,{a:art[selected],selected,progress:p,motion,reduce:reduce.matches});return;}if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}ctx.setTransform(1,0,0,1,0,0);const a=art[selected],m=reduce.matches?motion(1):motion(p);ctx.clearRect(0,0,W,H);ctx.drawImage(a.base,0,0);
   ctx.save();ctx.beginPath();ctx.rect(358,180,780,633);ctx.clip();
   const toyP=Math.min(1,p*1.15),toyM=motion(toyP),toy=a.toy;ctx.save();ctx.globalAlpha=toyM.alpha;ctx.translate(toy.x+toy.w/2+toyM.x*.78,toy.y+toy.h/2+(selected==='milk'?-Math.abs(Math.sin(toyP*Math.PI*3))*38*(1-toyP):-Math.sin(toyP*Math.PI)*90));ctx.rotate(selected==='seven'?(1-toyP)*Math.PI*2:0);ctx.drawImage(toy.image,-toy.w/2,-toy.h/2);ctx.restore();
   const hero=a.hero;ctx.save();ctx.globalAlpha=m.alpha;ctx.translate(hero.x+hero.w/2+m.x,hero.y+hero.h*.8+m.y);ctx.rotate(m.angle);ctx.drawImage(hero.image,-hero.w/2,-hero.h*.8);ctx.restore();ctx.restore();

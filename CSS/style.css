@@ -57,3 +57,73 @@ body[data-page="race"]{background:#f9d5de;font-family:Daruma,system-ui,sans-seri
 @media(prefers-reduced-motion:reduce){.race-primary,.race-secondary{transition:none}}
 
 .global-music{position:fixed;right:12px;bottom:8px;z-index:9;font:600 11px system-ui,sans-serif;background:#fff7e9ee;border:1px solid #a77b83;color:#774b54;border-radius:999px;padding:6px 10px;cursor:pointer}.global-music:focus-visible{outline:3px solid #e9aa76;outline-offset:3px}@media(max-width:700px){body[data-page="race"] .global-music{top:auto;bottom:5px;right:8px;font-size:10px}}
+/* 竖屏按视口排版，不再在横版画布上下填纯色空白。 */
+@media(max-width:900px) and (orientation:portrait){
+ .home,.character-page{display:block;min-height:100vh;min-height:100dvh;padding:0;overflow:hidden}
+ .scene,.character-scene{width:100%;height:100vh;height:100dvh;min-height:600px;aspect-ratio:auto;overflow:hidden}
+ #cover,#character-canvas{position:absolute;inset:0;width:100%;height:100%}
+ .home .music{right:12px;bottom:max(12px,env(safe-area-inset-bottom));font-size:12px;padding:8px 12px;min-height:38px}
+ .choice:before,.back:before,.go:before{inset:0!important}
+ .global-music{right:12px;bottom:max(8px,env(safe-area-inset-bottom));font-size:12px;padding:8px 12px}
+ body[data-page="characters"] .global-music{top:max(15px,env(safe-area-inset-top));bottom:auto}
+ .ready-message{font-size:14px}
+}
+/* 手机竖屏适配 */
+@media (max-width: 900px) and (orientation: portrait) {
+  .home,
+  .character-page {
+    display: block;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .scene,
+  .character-scene {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 600px;
+    aspect-ratio: auto;
+    overflow: hidden;
+  }
+
+  #cover,
+  #character-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .home .music {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    font-size: 12px;
+    padding: 8px 12px;
+    min-height: 38px;
+  }
+
+  .choice::before,
+  .back::before,
+  .go::before {
+    inset: 0 !important;
+  }
+
+  .global-music {
+    right: 12px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  body[data-page="characters"] .global-music {
+    top: max(15px, env(safe-area-inset-top));
+    bottom: auto;
+  }
+
+  .ready-message {
+    font-size: 14px;
+  }
+}
